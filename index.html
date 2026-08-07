@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete IELTS Study & Quiz App - Prepare for your IELTS exam with practice tests, vocabulary flashcards, and progress tracking.">
+  <title>IELTS Study & Quiz App</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0ea5e9',
+            accent: '#14b8a6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js for Progress Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Navigation (Desktop) -->
+  <nav class="sticky top-0 z-40 backdrop-blur-lg border-b no-print" style="background: rgba(var(--bg), 0.8); border-color: var(--border)">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" data-nav="dashboard" class="flex items-center gap-2 font-bold text-xl" style="color: var(--text)">
+          <span class="text-2xl">🎯</span>
+          <span class="hidden sm:inline">IELTS Study</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#" data-nav="dashboard" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Dashboard</a>
+          <a href="#" data-nav="quizzes" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Quizzes</a>
+          <a href="#" data-nav="vocabulary" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Vocabulary</a>
+          <a href="#" data-nav="reading" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Reading</a>
+          <a href="#" data-nav="listening" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Listening</a>
+          <a href="#" data-nav="writing" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Writing</a>
+          <a href="#" data-nav="speaking" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Speaking</a>
+          <a href="#" data-nav="progress" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Progress</a>
+          <a href="#" data-nav="settings" class="nav-item px-3 py-2 rounded-lg text-sm font-medium transition-colors relative" style="color: var(--text-secondary)">Settings</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg" style="color: var(--text)">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t" style="background: var(--surface); border-color: var(--border)">
+      <div class="max-w-6xl mx-auto px-4 py-3 space-y-1">
+        <a href="#" data-nav="dashboard" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Dashboard</a>
+        <a href="#" data-nav="quizzes" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Quizzes</a>
+        <a href="#" data-nav="vocabulary" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Vocabulary</a>
+        <a href="#" data-nav="reading" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Reading</a>
+        <a href="#" data-nav="listening" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Listening</a>
+        <a href="#" data-nav="writing" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Writing</a>
+        <a href="#" data-nav="speaking" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Speaking</a>
+        <a href="#" data-nav="progress" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Progress</a>
+        <a href="#" data-nav="settings" class="block px-3 py-2 rounded-lg text-sm font-medium" style="color: var(--text-secondary)">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main id="main-content" class="pb-24 md:pb-8 min-h-[calc(100vh-4rem)]">
+    <!-- Content injected by JavaScript -->
+  </main>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t md:hidden no-print" style="background: var(--surface); border-color: var(--border)">
+    <div class="flex items-center justify-around h-16">
+      <a href="#" data-mobile-nav="dashboard" class="nav-item flex flex-col items-center gap-1 py-2 px-3 text-xs font-medium relative" style="color: var(--text-secondary)">
+        <span class="text-xl">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="#" data-mobile-nav="quizzes" class="nav-item flex flex-col items-center gap-1 py-2 px-3 text-xs font-medium relative" style="color: var(--text-secondary)">
+        <span class="text-xl">🎯</span>
+        <span>Quizzes</span>
+      </a>
+      <a href="#" data-mobile-nav="vocabulary" class="nav-item flex flex-col items-center gap-1 py-2 px-3 text-xs font-medium relative" style="color: var(--text-secondary)">
+        <span class="text-xl">📚</span>
+        <span>Words</span>
+      </a>
+      <a href="#" data-mobile-nav="progress" class="nav-item flex flex-col items-center gap-1 py-2 px-3 text-xs font-medium relative" style="color: var(--text-secondary)">
+        <span class="text-xl">📊</span>
+        <span>Progress</span>
+      </a>
+      <a href="#" data-mobile-nav="settings" class="nav-item flex flex-col items-center gap-1 py-2 px-3 text-xs font-medium relative" style="color: var(--text-secondary)">
+        <span class="text-xl">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
